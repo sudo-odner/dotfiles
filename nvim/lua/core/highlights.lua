@@ -15,8 +15,8 @@ function M.setup()
 		vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { link = "DiagnosticHint" })
 
 		-- 3. Тонкая настройка Git Blame и линии текущего блока (scope)
-		vim.api.nvim_set_hl(0, "GitSignsCurrentLineBlame", { link = "Comment", italic = true })
-		vim.api.nvim_set_hl(0, "MiniIndentscopeSymbol", { link = "Comment" })
+		-- vim.api.nvim_set_hl(0, "GitSignsCurrentLineBlame", { link = "Comment", italic = true })
+		-- vim.api.nvim_set_hl(0, "MiniIndentscopeSymbol", { link = "Comment" })
 
 		-- 4. Жирный номер текущей строки
 		vim.api.nvim_set_hl(0, "CursorLineNr", { link = "Special", bold = true })
