@@ -25,3 +25,9 @@ opt.confirm = true -- Подтверждение перед закрытием �
 
 -- Сохранение истории отмены (undo/redo) даже после выхода из Neovim
 opt.undofile = true
+
+-- Настройки Diff
+vim.opt.diffopt:append("linematch:60") -- Выравнивание строк в сравнении фалов
+vim.opt.diffopt:append("algorithm:histogram") -- Aлгоритм сравнения
+vim.opt.diffopt:append("indent-heuristic") -- Улучшает сопоставление отступов
+vim.opt.diffopt:append("closeoff") -- Отображение при равнении фалов
