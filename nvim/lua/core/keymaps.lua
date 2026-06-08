@@ -1,45 +1,42 @@
 vim.g.mapleader = " "
 
-local keymap = vim.keymap
-
 -- Перезагрузить текущий файл конфигурации
-keymap.set("n", "<leader>sv", "<cmd>source %<cr>", { desc = "Source current file" })
+vim.keymap.set("n", "<leader>sv", "<cmd>source %<cr>", { desc = "Source current file" })
 
 -- Сохранить файл
-keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
 
--- Выйти из редактора (Сохранить всё и выйти)
-keymap.set("n", "<leader>q", "<cmd>wqa<cr>", { desc = "Save all and Quit" })
+-- Нужные vim.keymap
 
--- Выйти из редактора (Не сохраняя ничего)
-keymap.set("n", "<leader>Q", "<cmd>q!<cr>", { desc = "Quit" })
-
--- Убрать подсветку поиска
-keymap.set("n", "<leader>nh", "<cmd>nohlsearch<cr>", { desc = "No highlight" })
+-- Выход из режима insert & поиска в буфере
+vim.keymap.set("i", "<C-c>", "<Esc>")
+vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hightlighting", silent = true })
 
 -- Навигация по окнам (Ctrl + hjkl)
-keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
-keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "go to left window" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "go to lower window" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "go to upper window" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "go to right window" })
 
 -- Навигация по буферам (открытым файлам)
-keymap.set("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-keymap.set("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+vim.keymap.set("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+vim.keymap.set("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 
--- Быстрый переход к последнему буферу
-keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
+-- Скролл экрана:
+-- Центруем скролл по центру экрана
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { remap = false, desc = "<move up> in buffer with cursor centered" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { remap = false, desc = "<move down> in buffer with cursor centered" })
 
 -- Работа с системным буфером обмена
 -- Копирование
-keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
-keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to system clipboard" })
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
+vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to system clipboard" })
 
 -- Вставка
-keymap.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
-keymap.set({ "n", "v" }, "<leader>P", '"+P', { desc = "Paste before from system clipboard" })
+vim.keymap.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
+vim.keymap.set({ "n", "v" }, "<leader>P", '"+P', { desc = "Paste before from system clipboard" })
 
 -- Закрывать вспомогательные окна по нажатию 'q'
 vim.api.nvim_create_autocmd("FileType", {
