@@ -11,6 +11,7 @@ return {
 		config = function()
 			local mason_lspconfig = require("mason-lspconfig")
 			local lspconfig = require("lspconfig")
+			local util = require("lspconfig.util")
 			-- capabilities берем для того чтобыпонимать кокой lsp и какие инстремены поддерживает
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
@@ -97,10 +98,15 @@ return {
 				pyright = {},
 				dockerls = {},
 				nginx_language_server = {},
-				buf = {
+				buf_ls = {
 					cmd = { "buf", "lsp", "serve" },
 					filetypes = { "proto" },
-					root_dir = require("lspconfig.util").root_pattern("buf.yaml", "buf.gen.yaml", ".git"),
+					root_dir = function(fname)
+						-- Сначала ищем buf.yaml как можно ближе к файлу (внутри shared/api/proto)
+						return util.root_pattern("buf.yaml", "buf.gen.yaml")(fname)
+							-- Если не нашли, откатываемся на корень репозитория
+							or util.root_pattern(".git")(fname)
+					end,
 				},
 			}
 
