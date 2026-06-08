@@ -8,6 +8,18 @@ vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
 
 -- Нужные vim.keymap
 
+-- Разделение окон (сплиты как в LazyVim)
+vim.keymap.set("n", "<leader>-", "<C-w>s", { desc = "Разделить окно по горизонтали" })
+vim.keymap.set("n", "<leader>|", "<C-w>v", { desc = "Разделить окно по вертикали" })
+
+-- Быстрое перемещение между буферам
+vim.keymap.set(
+	"n",
+	"<leader><tab>",
+	"<cmd>b#<cr>",
+	{ desc = "Переключить на предыдущий буфер" }
+)
+
 -- Выход из режима insert & поиска в буфере
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hightlighting", silent = true })
