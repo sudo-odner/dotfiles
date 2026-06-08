@@ -4,7 +4,7 @@ return {
 	-- (таблицы, заголовки, чекбоксы, списки, код-блоки)
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+		dependencies = { "nvim-tree/nvim-web-devicons" },
 		ft = { "markdown" },
 		opts = {
 			-- Настройки заголовков (Headings)
@@ -28,10 +28,17 @@ return {
 				padding = 1,
 				-- Символы, используемые для построения рамок таблиц
 				border = {
-					"┌", "┬", "┐",
-					"├", "┼", "┤",
-					"└", "┴", "┘",
-					"│", "─",
+					"┌",
+					"┬",
+					"┐",
+					"├",
+					"┼",
+					"┤",
+					"└",
+					"┴",
+					"┘",
+					"│",
+					"─",
 				},
 			},
 			-- Настройки списков (Bullets)
