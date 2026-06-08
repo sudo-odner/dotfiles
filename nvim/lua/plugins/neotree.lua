@@ -8,7 +8,7 @@ return {
 		"MunifTanjim/nui.nvim",
 	},
 	keys = {
-		{ "<leader>e", ":Neotree toggle float<CR>", desc = "Toggle Neo-tree" },
+		{ "<leader>e", "<cmd>Neotree toggle float<cr>", desc = "Проводник файлов (Neo-tree)" },
 	},
 	config = function()
 		require("neo-tree").setup({

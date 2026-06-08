@@ -61,6 +61,11 @@ return {
 				mode = { "n", "v" },
 				desc = "Форматировать код",
 			},
+			{
+				"<leader>tf",
+				"<cmd>FormatToggle<cr>",
+				desc = "Переключить автоформат при сохранении",
+			},
 		},
 		opts = {
 			formatters_by_ft = formatters_by_ft,

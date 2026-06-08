@@ -9,31 +9,21 @@ return {
 		"nvim-tree/nvim-web-devicons",
 	},
 	keys = {
-		-- New Best Practices like lazyVim
-		{
-			"<leader><space>",
-			"<cmd>Telescope find_files<cr>",
-			desc = "Find Files (Root)",
-		},
-		{ "<leader>/", "<cmd>Telescope live_grep<cr>", desc = "Grep (Root)" },
-		{ "<leader>,", "<cmd>Telescope buffers sort_mru=true sort_lastused=true<cr>", desc = "Switch Buffer" },
+		-- Быстрый доступ (LazyVim style)
+		{ "<leader><space>", "<cmd>Telescope find_files<cr>", desc = "Поиск файлов (Root)" },
+		{ "<leader>/", "<cmd>Telescope live_grep<cr>", desc = "Поиск текста (Grep)" },
+		{ "<leader>,", "<cmd>Telescope buffers sort_mru=true sort_lastused=true<cr>", desc = "Переключить буфер" },
 
-		-- Ols Best Practices
-		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
-		{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep" },
+		-- Группа: Файлы (<leader>f)
+		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Поиск файлов" },
+		{ "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Недавние файлы" },
+		{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Список буферов" },
 
-		{ "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent Files" },
-		{
-			"<leader>fw",
-			"<cmd>Telescope grep_string<cr>",
-			desc = "Find Word Under Cursor",
-		},
-
-		{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "List Buffers" },
-
-		-- LSP and help tags
-		{ "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Document Symbols" },
-		{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Pages" },
+		-- Группа: Поиск (<leader>s)
+		{ "<leader>sg", "<cmd>Telescope live_grep<cr>", desc = "Поиск текста (Grep)" },
+		{ "<leader>sw", "<cmd>Telescope grep_string<cr>", desc = "Поиск слова под курсором" },
+		{ "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Справка Neovim" },
+		{ "<leader>ss", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Символы документа" },
 	},
 	opts = function()
 		local actions = require("telescope.actions")

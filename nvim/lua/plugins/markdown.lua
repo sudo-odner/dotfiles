@@ -72,9 +72,9 @@ return {
 		},
 		keys = {
 			{
-				"<leader>mp",
+				"<leader>tm",
 				"<cmd>RenderMarkdown toggle<cr>",
-				desc = "Markdown: Toggle inline render",
+				desc = "Переключить рендеринг Markdown",
 			},
 		},
 	},

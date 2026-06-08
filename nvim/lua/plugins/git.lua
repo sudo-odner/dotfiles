@@ -34,15 +34,10 @@ return {
 					gs.nav_hunk("prev")
 				end, "Предыдущее изменение")
 
-				map("n", "<leader>ghp", gs.preview_hunk, "Preview Hunk")
-				map("n", "<leader>ghi", gs.preview_hunk_inline, "Inline Diff")
-				map("n", "<leader>ghr", gs.reset_hunk, "Reset Hunk")
-				map("n", "<leader>ghs", gs.stage_hunk, "Stage Hunk")
 				map("n", "<leader>ghp", gs.preview_hunk, "Просмотреть изменение (Popup)")
-
-				-- Показывает изменения текущего блока во всплывающем окошке
-
-				-- Сплит «было/стало» для текущего файла (Пункт 4)
+				map("n", "<leader>ghi", gs.preview_hunk_inline, "Встроенное сравнение (Inline Diff)")
+				map("n", "<leader>ghr", gs.reset_hunk, "Сбросить изменение (Reset Hunk)")
+				map("n", "<leader>ghs", gs.stage_hunk, "Индексировать изменение (Stage Hunk)")
 				map("n", "<leader>ghd", gs.diffthis, "Сравнить файл (Side-by-side)")
 			end,
 		},

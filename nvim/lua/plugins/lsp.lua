@@ -45,11 +45,11 @@ local function on_attach(client, bufnr)
 	end, "Показать документацию")
 
 	-- Действия с кодом
-	map("<leader>rn", vim.lsp.buf.rename, "Переименовать переменную")
+	map("<leader>cr", vim.lsp.buf.rename, "Переименовать переменную")
 	map("<leader>ca", vim.lsp.buf.code_action, "Действия с кодом")
 
 	-- Работа с диагностикой ошибок (совместимо с nvim 0.10/0.11/0.12+)
-	map("<leader>d", vim.diagnostic.open_float, "Показать ошибку в окне")
+	map("<leader>cd", vim.diagnostic.open_float, "Показать ошибку в окне")
 	map("[d", function()
 		vim.diagnostic.jump({ count = -1, float = true })
 	end, "Предыдущая ошибка")
@@ -58,7 +58,7 @@ local function on_attach(client, bufnr)
 	end, "Следующая ошибка")
 
 	-- Копирование ошибки в буфер обмена
-	map("<leader>dy", function()
+	map("<leader>cy", function()
 		local diagnostics = vim.diagnostic.get(0, { lnum = vim.api.nvim_win_get_cursor(0)[1] - 1 })
 		if vim.tbl_isempty(diagnostics) then
 			vim.notify("На этой строке нет ошибок", vim.log.levels.INFO)
@@ -75,7 +75,7 @@ local function on_attach(client, bufnr)
 
 	-- Подсказки типов (Inlay Hints) — строго для текущего файла
 	if client and client:supports_method("textDocument/inlayHint") then
-		map("<leader>tih", function()
+		map("<leader>ti", function()
 			vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
 		end, "Переключить подсказки типов")
 		vim.lsp.inlay_hint.enable(false, { bufnr = bufnr }) -- По умолчанию выключены
