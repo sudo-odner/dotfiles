@@ -4,13 +4,18 @@ font-size = 12
 
 background-opacity = 1
 
-font-feature = -calt # Отклбчает контекстные символы, символы одинаковой длинны
-font-feature = -liga # Отключает стандартные лигатуры, не обхеденяет символы '->'
-font-feature = -dlig # Тоже самое что и '-liga', но с редкими символоми такие как 'www'
+# Отклбчает контекстные символы, символы одинаковой длинны
+font-feature = -calt
+# Отключает стандартные лигатуры, не обхеденяет символы '->'
+font-feature = -liga
+# Тоже самое что и '-liga', но с редкими символоми такие как 'www'
+font-feature = -dlig
 
-macos-option-as-alt = true # Заменяет нажатие option на MacOS в alt
+# Заменяет нажатие option на MacOS в alt
+macos-option-as-alt = true
 
-term = xterm-256color # Устанавливает стндартную тему цвета (для подклбчения по ssh, default: xterm-ghostty, который не все ssh понимает)
+# Устанавливает стндартную тему цвета (для подклбчения по ssh, default: xterm-ghostty, который не все ssh понимает)
+term = xterm-256color
 
 # Перемещение между сплинами like vim super(cmd/windows)+hjkl
 keybind = super+h=goto_split:left
