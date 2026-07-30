@@ -1,8 +1,2 @@
--- Basic
-require("core.options")
-require("core.keymaps")
-require("core.lazy")
-require("core.autocmds")
-
--- Highlights(over standart theme)
-require("core.highlights").setup()
+-- bootstrap lazy.nvim, LazyVim and your plugins
+require("config.lazy")

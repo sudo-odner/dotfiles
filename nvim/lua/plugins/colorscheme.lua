@@ -1,49 +1,31 @@
--- lua/plugins/colorscheme.lua: Object-oriented theme configuration
-local themes = {
-	gruvbox = {
-		"ellisonleao/gruvbox.nvim",
-		priority = 1000,
-		config = function()
-			require("gruvbox").setup({
-				terminal_colors = true,
-				overrides = {
-					-- Специфичные правки только для Gruvbox можно писать прямо здесь
-				},
-			})
-			vim.cmd.colorscheme("gruvbox")
-		end,
-	},
+-- lua/plugins/colorscheme.lua: Theme configuration
+return {
+  {
+    "sainnhe/gruvbox-material",
+    priority = 1000,
+    config = function()
+      vim.g.gruvbox_material_background = "medium"
+      vim.g.gruvbox_material_better_performance = 1
+      vim.g.gruvbox_material_enable_italic = 1
 
-	["gruvbox-material"] = {
-		"sainnhe/gruvbox-material",
-		lazy = false,
-		priority = 1000,
-		config = function()
-			vim.g.gruvbox_material_background = "medium" -- варианты: 'hard', 'medium', 'soft'
-			vim.g.gruvbox_material_better_performance = 1
-			--vim.g.gruvbox_material_foreground = 'material' -- варианты: 'material', 'mix', 'original'
-			vim.g.gruvbox_material_enable_italic = 1
+      vim.schedule(function()
+        local hl = vim.api.nvim_set_hl
+        local bg_color = "#282828"
 
-			vim.cmd("colorscheme gruvbox-material")
-		end,
-	},
-
-	catppuccin = {
-		"catppuccin/nvim",
-		name = "catppuccin",
-		priority = 1000,
-		config = function()
-			require("catppuccin").setup({
-				flavour = "mocha",
-				integrations = {
-					cmp = true,
-					gitsigns = true,
-					treesitter = true,
-				},
-			})
-			vim.cmd.colorscheme("catppuccin")
-		end,
-	},
+        hl(0, "NeoTreeNormal", { bg = bg_color })
+        hl(0, "NeoTreeNormalNC", { bg = bg_color })
+        hl(0, "NeoTreeEndOfBuffer", { bg = bg_color, fg = "#918474" })
+        hl(0, "NeoTreeFloatNormal", { bg = bg_color })
+        hl(0, "NormalFloat", { bg = bg_color })
+        hl(0, "NeoTreeFloatBorder", { fg = "#918474", bg = bg_color })
+        hl(0, "FloatBorder", { fg = "#918474", bg = bg_color })
+      end)
+    end,
+  },
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "gruvbox-material",
+    },
+  },
 }
-
-return themes["gruvbox-material"]
