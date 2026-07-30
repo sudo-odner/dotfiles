@@ -60,31 +60,33 @@ return {
       group = group,
       pattern = "neo-tree",
       callback = function(args)
-        local win = vim.fn.bufwinid(args.buf)
+        local buf = args.buf
+        local win = vim.fn.bufwinid(buf)
+
+        -- Проверяем, что окно действительно float
         if win ~= -1 and vim.api.nvim_win_get_config(win).relative ~= "" then
           if not backdrop_win or not backdrop_win:valid() then
             backdrop_win = Snacks.win({
               show = true,
-              width = 0.01,
-              height = 0.01,
+              width = 1,
+              height = 1,
             })
-            -- Back to Neo-tree
+            -- Возвращаем фокус на окно Neo-tree
             vim.api.nvim_set_current_win(win)
           end
-        end
-      end,
-    })
 
-    -- When close close snacks
-    vim.api.nvim_create_autocmd("BufLeave", {
-      group = group,
-      pattern = "*",
-      callback = function()
-        if vim.bo.filetype == "neo-tree" then
-          if backdrop_win and backdrop_win:valid() then
-            backdrop_win:close()
-            backdrop_win = nil
-          end
+          -- При уничтожении/закрытии буфера Neo-tree закрываем бэкдроп
+          vim.api.nvim_create_autocmd({ "BufWipeout", "BufDelete" }, {
+            group = group,
+            buffer = buf,
+            once = true,
+            callback = function()
+              if backdrop_win and backdrop_win:valid() then
+                backdrop_win:close()
+                backdrop_win = nil
+              end
+            end,
+          })
         end
       end,
     })
