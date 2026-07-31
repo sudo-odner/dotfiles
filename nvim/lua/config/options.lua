@@ -34,3 +34,6 @@ vim.opt.diffopt:append("linematch:60") -- Выравнивание строк в
 vim.opt.diffopt:append("algorithm:histogram") -- Aлгоритм сравнения
 vim.opt.diffopt:append("indent-heuristic") -- Улучшает сопоставление отступов
 vim.opt.diffopt:append("closeoff") -- Отображение при равнении фалов
+
+-- add cql
+vim.filetype.add({ extension = { cql = "sql" } })
