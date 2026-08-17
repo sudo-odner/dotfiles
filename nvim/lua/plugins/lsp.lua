@@ -20,7 +20,27 @@ return {
     -- Конфигурация самих LSP серверов
     {
         "neovim/nvim-lspconfig",
+        init = function()
+            -- Границы (border) для всплывающих окон LSP (hover / K и сигнатуры функций)
+            local border = "rounded"
+            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
+                vim.lsp.handlers.hover, {
+                    border = border,
+                }
+            )
+            vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
+                vim.lsp.handlers.signatureHelp, {
+                    border = border,
+                }
+            )
+        end,
         opts = {
+            -- Границы (border) для всплывающего окна диагностики
+            diagnostics = {
+                float = {
+                    border = "rounded",
+                },
+            },
             -- Автоматически устанавливать LSP серверы, указанные в servers
             servers = {
                 -- Lua
