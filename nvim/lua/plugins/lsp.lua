@@ -23,16 +23,12 @@ return {
         init = function()
             -- Границы (border) для всплывающих окон LSP (hover / K и сигнатуры функций)
             local border = "rounded"
-            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-                vim.lsp.handlers.hover, {
-                    border = border,
-                }
-            )
-            vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-                vim.lsp.handlers.signatureHelp, {
-                    border = border,
-                }
-            )
+            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
+                border = border,
+            })
+            vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signatureHelp, {
+                border = border,
+            })
         end,
         opts = {
             -- Границы (border) для всплывающего окна диагностики
@@ -73,6 +69,8 @@ return {
                 },
                 -- Bash
                 bashls = {},
+                -- YAML
+                yamlls = {},
                 -- Docker
                 dockerls = {},
                 rust_analyzer = {},
