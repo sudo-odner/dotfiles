@@ -3,6 +3,8 @@
 -- Add any additional options here
 local opt = vim.opt
 
+opt.spelllang = { "en", "ru" }
+
 opt.number = true -- Показать номера строк
 opt.relativenumber = true -- Показать строки относительно текущей
 opt.signcolumn = "yes" -- Показывать колонку знков всегда

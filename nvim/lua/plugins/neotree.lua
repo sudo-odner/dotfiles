@@ -1,3 +1,4 @@
+local pins = require("config.tree_pins")
 -- ~/.config/nvim/lua/plugins/neotree.lua
 return {
     "nvim-neo-tree/neo-tree.nvim",
@@ -33,7 +34,26 @@ return {
         },
     },
     opts = {
+        sort_function = pins.compare,
         filesystem = {
+            components = { pin = pins.icon },
+            commands = {
+                toggle_pin = pins.toggle,
+                show_pins = pins.pick,
+                pin_up = pins.up,
+                pin_down = pins.down,
+                reset_order = pins.reset,
+            },
+            window = {
+                mappings = {
+                    ["gp"] = { "toggle_pin", desc = "Toggle pin" },
+                    ["gK"] = { "pin_up", desc = "Move up" },
+                    ["gJ"] = { "pin_down", desc = "Move down" },
+                    ["gP"] = { "reset_order", desc = "Reset folder order" },
+                    ["*"] = { "toggle_pin", desc = "Toggle file pin" },
+                    ["B"] = { "show_pins", desc = "Open pinned item" },
+                },
+            },
             filtered_items = {
                 visible = true, -- show hidden file (like .gitignore)
                 hide_dotfiles = false,
@@ -50,6 +70,7 @@ return {
         },
     },
     config = function(_, opts)
+        pins.setup(opts.filesystem)
         require("neo-tree").setup(opts)
 
         -- Connect snacks to NeoTree (For float)
